@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-white text-black antialiased m-0 min-h-screen flex flex-col;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply bg-purple-accent text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:opacity-90 active:scale-95 text-center cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-purple-accent text-purple-accent px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:bg-purple-accent hover:text-white active:scale-95 text-center cursor-pointer;
+  }
+
+  .nav-link {
+    @apply relative text-sm font-medium transition-colors hover:text-purple-accent;
+  }
+
+  .nav-link::after {
+    @apply content-[''] absolute left-0 bottom-[-4px] w-0 h-[2px] bg-purple-accent transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .project-card {
+    @apply bg-white border border-gray-100 rounded-xl p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl;
+  }
+
+  .tag {
+    @apply px-3 py-1 bg-purple-accent/10 text-purple-accent text-xs font-semibold rounded-full;
+  }
+}
+
+/* 12-column grid helper */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+}
